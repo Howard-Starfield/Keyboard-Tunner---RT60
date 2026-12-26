@@ -12,9 +12,13 @@ A standalone Windows editor for the Lenovo GK10 RT60. Set actuation distance and
 
 The standalone executable is unsigned. It runs without a separate Python installation. Close Aurora, older Tuner windows and other configuration tools. Connect one supported keyboard. Opening the app sends USB read requests. Review the keyboard values and use **Preview** before choosing **Apply**.
 
+## Code signing policy
+
+We are seeking free code signing through [SignPath Foundation](https://signpath.org/). Version 2.2.0 remains unsigned. The [code signing policy](CODE_SIGNING.md) lists the maintainer, release approval process and how to verify a download. The [privacy statement](PRIVACY.md) explains the USB data and local backups. The desktop app has no telemetry or network service.
+
 ## Run from source
 
-Use 64-bit Python 3.12 with Tk on Windows. Open PowerShell in the repository root. These commands create a local environment and run the offline checks.
+Use 64-bit Python 3.12 with Tk on Windows. The [Windows build workflow](https://github.com/Howard-Starfield/Keyboard-Tunner---RT60/actions/workflows/windows.yml) uses Python 3.12.10. Open PowerShell in the repository root. These commands create a local environment and run the offline checks.
 
 ```powershell
 python -m venv .venv
@@ -51,13 +55,12 @@ The backup covers the sensitivity table only. The app does not reset, recalibrat
 ## Build the standalone Windows app
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r requirements-windows.txt
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm "RT60 Tuner 2.2.spec"
-$test = Start-Process -FilePath ".\dist\RT60 Tuner 2.2.exe" -ArgumentList "--self-test" -WindowStyle Hidden -Wait -PassThru
-if ($test.ExitCode -ne 0) { throw "Packaged self-test failed" }
+.\windows\verify-build.ps1
 ```
 
-The unsigned executable is built in `dist`. This independent project contains no vendor firmware, installers or account credentials.
+The verifier checks the Windows version resource, runs the packaged offline self-test and writes the unsigned release candidate and checksum to `dist`. GitHub Actions uploads the executable from main and version-tag builds. Pull requests only run checks. The workflow never publishes or signs a release. This independent project contains no vendor firmware, installers or account credentials.
 
 ## License and third-party notices
 

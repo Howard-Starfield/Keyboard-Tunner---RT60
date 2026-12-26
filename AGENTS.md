@@ -35,3 +35,7 @@ git diff --cached --name-only
 ```
 
 For UI, USB dependency or packaging changes, also build and run the packaged offline self-test in the README. Report the checks that actually ran, anything untested and whether a physical keyboard was accessed. Include regressions for new failure modes and update the history if a finding overturns an older assumption.
+
+## Release integrity
+
+Follow the [code signing policy](CODE_SIGNING.md). Review changes to the workflow, PyInstaller spec, pinned dependencies, version resource and verifier together. Keep the Windows wheel hashes in `requirements-windows.txt` in sync with the direct requirements. For each version bump, update both Windows version fields, filenames, expected metadata and matching tag. Keep untrusted builds isolated from signing. Never commit credentials or mark a release signed until its final signature and timestamp are verified. Update the [privacy statement](PRIVACY.md) when data access, storage or networking changes.

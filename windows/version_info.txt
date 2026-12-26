@@ -1,0 +1,28 @@
+# PyInstaller VERSIONINFO resource for the standalone Windows build.
+VSVersionInfo(
+    ffi=FixedFileInfo(
+        filevers=(2, 2, 0, 0),
+        prodvers=(2, 2, 0, 0),
+        mask=0x3f,
+        flags=0,
+        OS=0x40004,
+        fileType=1,
+        subtype=0,
+        date=(0, 0),
+    ),
+    kids=[
+        StringFileInfo([
+            StringTable('040904B0', [
+                StringStruct('CompanyName', 'Howard-Starfield'),
+                StringStruct('FileDescription', 'RT60 Tuner for the Lenovo GK10 RT60 keyboard'),
+                StringStruct('FileVersion', '2.2.0.0'),
+                StringStruct('InternalName', 'RT60Tuner'),
+                StringStruct('LegalCopyright', 'Copyright (c) 2026 Howard-Starfield'),
+                StringStruct('OriginalFilename', 'RT60-Tuner-2.2-Windows-x64.exe'),
+                StringStruct('ProductName', 'RT60 Tuner'),
+                StringStruct('ProductVersion', '2.2.0.0'),
+            ]),
+        ]),
+        VarFileInfo([VarStruct('Translation', [0x0409, 1200])]),
+    ],
+)

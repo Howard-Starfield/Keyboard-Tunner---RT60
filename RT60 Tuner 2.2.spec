@@ -40,6 +40,7 @@ exe = EXE(
     a.datas,
     [],
     name='RT60 Tuner 2.2',
+    version='windows/version_info.txt',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
