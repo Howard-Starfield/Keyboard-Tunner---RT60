@@ -1,11 +1,28 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 
+import sys
+from pathlib import Path
+from importlib.metadata import distribution
+
+notices = [
+    ('LICENSE', 'licenses/rt60-tuner'),
+    ('third_party/cython-hidapi/LICENSE-bsd.txt', 'licenses/cython-hidapi'),
+    ('third_party/hidapi/LICENSE-bsd.txt', 'licenses/hidapi'),
+    ('third_party/openssl/*.txt', 'licenses/openssl'),
+    ('third_party/zlib/LICENSE.txt', 'licenses/zlib'),
+    ('third_party/tcl/license.terms', 'licenses/tcl'),
+    (str(Path(sys.base_prefix) / 'LICENSE.txt'), 'licenses/python'),
+]
+bootloader = distribution('pyinstaller')
+copying = next(f for f in bootloader.files if f.name == 'COPYING.txt')
+notices.append((str(bootloader.locate_file(copying)), 'licenses/pyinstaller'))
+
 a = Analysis(
     ['tuner.py'],
     pathex=[],
     binaries=[],
-    datas=[('HID-LICENSE.txt', '.')],
+    datas=notices,
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

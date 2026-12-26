@@ -6,6 +6,12 @@ A standalone Windows editor for the Lenovo GK10 RT60. Set actuation distance and
 
 [Support list](docs/SUPPORT.md) · [What failed and what worked](docs/HISTORY.md) · [USB protocol and recovery](docs/PROTOCOL.md) · [Contributor instructions](AGENTS.md)
 
+## Download for Windows
+
+[Download RT60 Tuner 2.2 for Windows x64](https://github.com/Howard-Starfield/Keyboard-Tunner---RT60/releases/download/v2.2.0/RT60-Tuner-2.2-Windows-x64.exe) · [Release notes, checksum and notices](https://github.com/Howard-Starfield/Keyboard-Tunner---RT60/releases/tag/v2.2.0)
+
+The standalone executable is unsigned. It runs without a separate Python installation. Close Aurora, older Tuner windows and other configuration tools. Connect one supported keyboard. Opening the app sends USB read requests. Review the keyboard values and use **Preview** before choosing **Apply**.
+
 ## Run from source
 
 Use 64-bit Python 3.12 with Tk on Windows. Open PowerShell in the repository root. These commands create a local environment and run the offline checks.
@@ -51,7 +57,15 @@ $test = Start-Process -FilePath ".\dist\RT60 Tuner 2.2.exe" -ArgumentList "--sel
 if ($test.ExitCode -ne 0) { throw "Packaged self-test failed" }
 ```
 
-The unsigned executable is built in `dist`. The build includes the [HID binding notice](HID-LICENSE.txt). This independent project contains no vendor firmware, installers or account credentials.
+The unsigned executable is built in `dist`. This independent project contains no vendor firmware, installers or account credentials.
+
+## License and third-party notices
+
+RT60 Tuner's original code and documentation are available under the [MIT License](LICENSE). Copyright © 2026 Howard-Starfield.
+
+Tuner imports `hid` from the `hidapi` Python package for USB communication. The [Cython binding](third_party/cython-hidapi/LICENSE-bsd.txt) credits Gary Bishop. The [native HIDAPI library](third_party/hidapi/LICENSE-bsd.txt) credits Alan Ott, Signal 11 Software. These BSD notices apply to those components. The Windows build includes both notices.
+
+The [release](https://github.com/Howard-Starfield/Keyboard-Tunner---RT60/releases/tag/v2.2.0) includes readable copies of the bundled notices. Keep them with redistributed copies.
 
 ## Source map
 
